@@ -6,6 +6,9 @@ args = None
 
 
 def get_report(column1='brand', column2='rating'):
+    """функция обрабатывает входящие на скрипт файлы может принимать названия колонок
+    выводит в консоль  таблицу среднего значения между двух столбцов второй столбец должен хранить только числа
+    """
     data = []
     table = {}
 
@@ -48,16 +51,19 @@ def get_report(column1='brand', column2='rating'):
 
 
 def write_report(output_file,tabl):
+    """вызывается если передан аргумент для скрипта вызывается в первой функции прнимает имя выходного файла
+    печатает таблицу в файл
+    """
     if not output_file.endswith('.txt'):
         output_file = output_file + '.txt'
 
     with open(output_file, 'w', encoding='utf-8') as file:
         file.write(tabl)
 
-    return 'отчет успешно создан'
+
 
 if __name__ == '__main__':
-
+    # здесь обрабатываю входящие аргументы на файл протестировать не удалось
     parser = argparse.ArgumentParser()
 
     parser.add_argument('--files', type=str, required=True, nargs='+',
