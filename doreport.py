@@ -2,6 +2,8 @@ import argparse
 from tabulate import tabulate
 import csv
 
+args = None
+
 
 def get_report(column1='brand', column2='rating'):
     data = []
@@ -18,6 +20,7 @@ def get_report(column1='brand', column2='rating'):
                 headers = (headers[col1], headers[col2])
 
                 for row in reader:
+
                     if row[col1] not in table:
 
                         table[row[col1]] = [1, float(row[col2])]
@@ -30,22 +33,28 @@ def get_report(column1='brand', column2='rating'):
             data.append((col1, round(avg, 2)))
     except FileNotFoundError as e:
         print('Файл не найден или ошибка в имени')
+        return 'Файл не найден или ошибка в имени'
     except Exception as e:
         print(e)
+        return str(e)
 
     else:
         tabl = tabulate(data, headers=headers, tablefmt='orgtbl')
         print(tabl)
+        if args.report:
+            write_report(args.report,tabl)
+
         return tabl
 
 
-def write_report(output_file_name):
-    if not output_file_name.endswith('.txt'):
-        output_file = output_file_name + '.txt'
+def write_report(output_file,tabl):
+    if not output_file.endswith('.txt'):
+        output_file = output_file + '.txt'
 
-    with open(output_file_name, 'w', encoding='utf-8') as file:
+    with open(output_file, 'w', encoding='utf-8') as file:
         file.write(tabl)
 
+    return 'отчет успешно создан'
 
 if __name__ == '__main__':
 
@@ -60,13 +69,9 @@ if __name__ == '__main__':
                              '')
     args = parser.parse_args()
 
-
     if not args.cl1:
         args.cl1 = 'brand'
     if not args.cl2:
         args.cl2 = 'rating'
 
     tabl = get_report(args.cl1, args.cl2)
-
-    if args.report:
-        write_report(args.report)
